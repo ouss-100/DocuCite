@@ -1,7 +1,17 @@
+
 [project]
 name = "docucite"
 version = "0.1.0"
-description = "Add your description here"
+description = "Document citation and RAG application"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "streamlit>=1.40",
+    "pymupdf>=1.24",
+    "langchain-text-splitters>=0.3",
+    "sentence-transformers>=3.0",
+    "chromadb>=0.5",
+    "groq>=0.11",
+    "python-dotenv>=1.0",
+    "pandas>=2.0",
+]
