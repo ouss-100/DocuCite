@@ -1,0 +1,11 @@
+id,type,question,reponse_attendue,expected_source,expected_keywords
+1,dans_corpus,Combien de têtes d'attention (heads) utilise le Transformer de base ?,8 têtes,attention_is_all_you_need.pdf,eight|h = 8|8 heads
+2,dans_corpus,Pourquoi le Transformer utilise-t-il un encodage positionnel ?,Pas de récurrence ni de convolution : il faut injecter l'ordre des tokens,attention_is_all_you_need.pdf,positional encoding
+3,dans_corpus,Quel problème pose BERT pour le calcul de similarité entre phrases selon Sentence-BERT ?,BERT exige que les deux phrases passent ensemble dans le réseau : coût prohibitif pour comparer beaucoup de paires,sentence_bert.pdf,both sentences|65 hours|cross-encoder
+4,dans_corpus,Quelle architecture de réseau utilise Sentence-BERT ?,Réseaux siamois / triplet avec pooling sur BERT,sentence_bert.pdf,siamese
+5,dans_corpus,Qu'est-ce que le Dense Passage Retrieval ?,Recherche de passages avec deux encodeurs BERT (question et passage) et produit scalaire,dense_passage_retrieval.pdf,dot product|dual-encoder|two independent
+6,dans_corpus,Comment DPR se compare-t-il à BM25 pour la récupération de passages ?,DPR surpasse BM25 en précision top-20,dense_passage_retrieval.pdf,BM25
+7,dans_corpus,What is multi-head attention?,Plusieurs attentions en parallèle sur des sous-espaces de représentation différents,attention_is_all_you_need.pdf,multi-head attention
+8,dans_corpus,Quelle fonction de perte DPR utilise-t-il pour l'entraînement ?,Log-vraisemblance négative du passage positif (négatifs in-batch),dense_passage_retrieval.pdf,negative log-likelihood|in-batch
+9,hors_corpus,Quelle est la capitale de l'Australie ?,Doit répondre : information insuffisante,,
+10,hors_corpus,Donne-moi une recette de couscous tunisien.,Doit répondre : information insuffisante,,
