@@ -1,15 +1,15 @@
 import sys
 import time
 from pathlib import Path
+import pandas as pd  
+from common import is_hit  
+from rag.pipeline import ask  
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "evaluation"))
 
-import pandas as pd  
 
-from common import is_hit  
-from rag.pipeline import ask  
 
 
 def main():

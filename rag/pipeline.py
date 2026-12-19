@@ -1,6 +1,5 @@
 import re
 import time
-
 from . import config, generator, retriever
 
 INSUFFICIENT_MSG = (
@@ -25,6 +24,8 @@ def ask(
     k: int = config.TOP_K,
     min_score: float = config.MIN_SCORE,
     history: list[dict] | None = None,
+    hybrid: bool = config.HYBRID_ENABLED,
+    rerank: bool = config.RERANK_ENABLED,
 ) -> dict:
     t0 = time.time()
 
@@ -36,8 +37,8 @@ def ask(
         except generator.LLMError:
             standalone = question  
 
-    chunks = retriever.retrieve(standalone, k)
-    top_score = chunks[0]["score"] if chunks else 0.0
+    chunks = retriever.retrieve(standalone, k, hybrid=hybrid, rerank=rerank)
+    top_score = max((c["score"] for c in chunks), default=0.0)
 
     result = {
         "question": question,

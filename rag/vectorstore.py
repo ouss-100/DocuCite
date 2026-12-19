@@ -38,6 +38,25 @@ def count() -> int:
     return get_collection().count()
 
 
+def get_all() -> list[dict]:
+    res = get_collection().get(include=["documents", "metadatas"])
+    return [
+        {"id": i, "text": t, "source": m["source"], "page": m["page"]}
+        for i, t, m in zip(res["ids"], res["documents"], res["metadatas"])
+    ]
+
+
+def cosine_scores(ids: list[str], query_embedding: list[float]) -> dict[str, float]:
+    """Cosinus requête/chunk pour des ids donnés (embeddings normalisés -> produit scalaire)."""
+    if not ids:
+        return {}
+    res = get_collection().get(ids=ids, include=["embeddings"])
+    return {
+        i: round(float(sum(a * b for a, b in zip(vec, query_embedding))), 4)
+        for i, vec in zip(res["ids"], res["embeddings"])
+    }
+
+
 def search(query_embedding: list[float], k: int) -> list[dict]:
     res = get_collection().query(
         query_embeddings=[query_embedding],
@@ -45,9 +64,12 @@ def search(query_embedding: list[float], k: int) -> list[dict]:
         include=["documents", "metadatas", "distances"],
     )
     hits = []
-    for text, meta, dist in zip(res["documents"][0], res["metadatas"][0], res["distances"][0]):
+    for id_, text, meta, dist in zip(
+        res["ids"][0], res["documents"][0], res["metadatas"][0], res["distances"][0]
+    ):
         hits.append(
             {
+                "id": id_,
                 "text": text,
                 "source": meta["source"],
                 "page": meta["page"],

@@ -2,10 +2,8 @@
 import re
 import unicodedata
 from pathlib import Path
-
 import pymupdf  
-
-from . import config
+from . import config, ocr
 
 SUPPORTED = {".pdf", ".txt", ".md"}
 
@@ -26,6 +24,11 @@ def load_pdf(path: Path) -> list[dict]:
     with pymupdf.open(path) as doc:
         for i, page in enumerate(doc, start=1):
             text = clean_text(page.get_text("text"))
+            if len(text) < config.MIN_PAGE_CHARS and config.OCR_ENABLED:
+                try:
+                    text = clean_text(ocr.ocr_page(page))
+                except ocr.OCRUnavailableError as e:
+                    print(f"[OCR] {path.name} p.{i} ignorée : {e}")
             if len(text) >= config.MIN_PAGE_CHARS:
                 pages.append({"text": text, "source": path.name, "page": i})
     return pages

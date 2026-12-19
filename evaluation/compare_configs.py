@@ -1,15 +1,15 @@
 import sys
 from pathlib import Path
+import chromadb  
+import pandas as pd  
+from common import is_hit  
+from rag import chunking, embeddings, loader  
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "evaluation"))
 
-import chromadb  
-import pandas as pd  
 
-from common import is_hit  
-from rag import chunking, embeddings, loader  
 
 CONFIGS = [(500, 80), (900, 150), (1300, 200)]  
 KS = (1, 3, 5)

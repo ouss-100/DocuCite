@@ -1,5 +1,5 @@
 import time
-from . import chunking, embeddings, loader, vectorstore
+from . import chunking, embeddings, lexical, loader, vectorstore
 
 def run_ingestion(log=print) -> dict:
     t0 = time.time()
@@ -18,6 +18,8 @@ def run_ingestion(log=print) -> dict:
     log("5. Indexation dans ChromaDB...")
     collection = vectorstore.reset_collection()
     vectorstore.add_chunks(collection, chunks, vectors)
+
+    lexical.invalidate()
 
     stats = {
         "documents": n_docs,
